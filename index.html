@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Choeuy Davit — Video Editor &amp; Designer</title>
+<meta name="description" content="Choeuy Davit — Phnom Penh based video editor and designer. DaVinci Resolve, CapCut, Photoshop, Illustrator. Available for freelance and full-time work.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg: #060a10;
+    --bg-alt: #0a0f17;
+    --surface: #0d1420;
+    --surface-2: #101928;
+    --line: rgba(130,210,255,0.14);
+    --line-strong: rgba(130,210,255,0.28);
+    --cyan: #3fe7ff;
+    --cyan-dim: #1fb4d4;
+    --blue: #5b7fff;
+    --text: #eaf2f8;
+    --text-dim: #93a2b8;
+    --text-faint: #56637a;
+    --radius: 3px;
+    --maxw: 1120px;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; }
+  }
+
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    overflow-x:hidden;
+    background-image:
+      radial-gradient(circle at 15% 0%, rgba(63,231,255,0.06), transparent 45%),
+      radial-gradient(circle at 100% 30%, rgba(91,127,255,0.05), transparent 40%);
+  }
+
+  ::selection{ background:var(--cyan); color:#001217; }
+
+  a{ color:inherit; text-decoration:none; }
+  img{ max-width:100%; display:block; }
+
+  h1,h2,h3,h4{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+
+  .mono{
+    font-family:'JetBrains Mono', monospace;
+    letter-spacing:0.02em;
+  }
+
+  .wrap{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--cyan-dim);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px; height:1px;
+    background:var(--cyan-dim);
+    display:inline-block;
+  }
+
+  section{ position:relative; padding:110px 0; border-bottom:1px solid var(--line); }
+  section:last-of-type{ border-bottom:none; }
+
+  :focus-visible{
+    outline:2px solid var(--cyan);
+    outline-offset:3px;
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(6,10,16,0.72);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:18px 32px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .logo{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size:18px;
+    letter-spacing:0.02em;
+    display:flex; align-items:center; gap:9px;
+  }
+  .logo .dot{
+    width:7px; height:7px; border-radius:50%;
+    background:var(--cyan);
+    box-shadow:0 0 10px 2px rgba(63,231,255,0.7);
+    display:inline-block;
+    animation:pulse-dot 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse-dot{
+    0%,100%{ opacity:1; }
+    50%{ opacity:0.35; }
+  }
+  .navlinks{ display:flex; gap:34px; font-size:14px; color:var(--text-dim); }
+  .navlinks a{ transition:color .2s ease; position:relative; }
+  .navlinks a:hover{ color:var(--text); }
+  .nav-cta{
+    font-size:13px;
+    font-family:'JetBrains Mono', monospace;
+    border:1px solid var(--line-strong);
+    padding:8px 16px;
+    border-radius:var(--radius);
+    color:var(--cyan);
+    transition:all .2s ease;
+  }
+  .nav-cta:hover{ background:rgba(63,231,255,0.08); border-color:var(--cyan); }
+  .navtoggle{ display:none; background:none; border:none; color:var(--text); font-size:22px; cursor:pointer; }
+
+  @media (max-width:820px){
+    .navlinks{
+      position:fixed; top:64px; left:0; right:0;
+      background:var(--bg-alt);
+      border-bottom:1px solid var(--line);
+      flex-direction:column; gap:0;
+      max-height:0; overflow:hidden;
+      transition:max-height .3s ease;
+    }
+    .navlinks.open{ max-height:340px; }
+    .navlinks a{ padding:16px 32px; border-top:1px solid var(--line); }
+    .nav-cta{ display:none; }
+    .navtoggle{ display:block; }
+  }
+
+  /* ---------- HERO ---------- */
+  #hero{
+    padding-top:180px;
+    padding-bottom:90px;
+    border-bottom:1px solid var(--line);
+    position:relative;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.3fr 0.9fr;
+    gap:60px;
+    align-items:start;
+  }
+  .role-tag{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+    color:var(--cyan);
+    text-transform:uppercase;
+    letter-spacing:0.16em;
+    margin-bottom:22px;
+    display:inline-block;
+    border:1px solid var(--line-strong);
+    padding:6px 12px;
+    border-radius:var(--radius);
+    background:rgba(63,231,255,0.05);
+  }
+  .hero-title{
+    font-size:clamp(40px, 6vw, 68px);
+    line-height:1.03;
+    margin-bottom:22px;
+  }
+  .hero-title .accent{
+    background:linear-gradient(100deg, var(--cyan), var(--blue) 80%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .hero-sub{
+    font-size:18px;
+    color:var(--text-dim);
+    max-width:52ch;
+    margin-bottom:36px;
+  }
+  .hero-cta{ display:flex; gap:14px; flex-wrap:wrap; margin-bottom:56px; }
+  .btn{
+    font-family:'JetBrains Mono', monospace;
+    font-size:13.5px;
+    padding:14px 22px;
+    border-radius:var(--radius);
+    display:inline-flex; align-items:center; gap:8px;
+    transition:all .2s ease;
+    border:1px solid transparent;
+  }
+  .btn-primary{
+    background:var(--cyan);
+    color:#00131a;
+    font-weight:600;
+    box-shadow:0 0 0 rgba(63,231,255,0.5);
+  }
+  .btn-primary:hover{ box-shadow:0 0 22px rgba(63,231,255,0.45); transform:translateY(-1px); }
+  .btn-ghost{
+    border:1px solid var(--line-strong);
+    color:var(--text);
+  }
+  .btn-ghost:hover{ border-color:var(--cyan); color:var(--cyan); }
+
+  .hero-meta{ display:flex; gap:28px; flex-wrap:wrap; }
+  .hero-meta div{ font-size:13px; color:var(--text-faint); }
+  .hero-meta strong{ display:block; color:var(--text); font-weight:500; font-size:14px; margin-bottom:3px; }
+
+  /* signature visual: waveform + timeline scrubber card */
+  .hero-visual{
+    border:1px solid var(--line);
+    background:linear-gradient(180deg, var(--surface), var(--bg-alt));
+    border-radius:6px;
+    padding:26px 22px 22px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-visual::before{
+    content:"";
+    position:absolute; inset:0;
+    background:radial-gradient(circle at 80% 0%, rgba(63,231,255,0.10), transparent 55%);
+    pointer-events:none;
+  }
+  .clip-head{
+    display:flex; justify-content:space-between; align-items:center;
+    font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--text-faint);
+    margin-bottom:16px;
+  }
+  .rec{ display:flex; align-items:center; gap:6px; color:#ff5f6d; }
+  .rec .rdot{ width:6px; height:6px; border-radius:50%; background:#ff5f6d; animation:pulse-dot 1.3s infinite; }
+
+  .waveform{
+    display:flex; align-items:flex-end; gap:3px;
+    height:70px; margin-bottom:18px;
+  }
+  .waveform span{
+    flex:1;
+    background:linear-gradient(180deg, var(--cyan), var(--cyan-dim));
+    opacity:0.55;
+    border-radius:1px;
+    animation:wave 2.6s ease-in-out infinite;
+  }
+  @keyframes wave{
+    0%,100%{ transform:scaleY(0.35); opacity:0.35; }
+    50%{ transform:scaleY(1); opacity:0.85; }
+  }
+
+  .scrub-track{
+    position:relative;
+    height:34px;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .scrub-ticks{
+    position:absolute; inset:0;
+    display:flex; justify-content:space-between;
+    padding:0 2px;
+  }
+  .scrub-ticks span{ width:1px; background:var(--line-strong); }
+  .scrub-ticks span:nth-child(4n+1){ background:var(--text-faint); }
+  .playhead{
+    position:absolute; top:-6px; bottom:-6px; width:2px;
+    background:var(--cyan);
+    box-shadow:0 0 8px 1px rgba(63,231,255,0.8);
+    animation:scrub 7s linear infinite;
+  }
+  .playhead::before{
+    content:"";
+    position:absolute; top:-6px; left:50%; transform:translateX(-50%);
+    width:0; height:0;
+    border-left:5px solid transparent;
+    border-right:5px solid transparent;
+    border-top:6px solid var(--cyan);
+  }
+  @keyframes scrub{
+    0%{ left:0%; }
+    100%{ left:100%; }
+  }
+  .clip-foot{
+    display:flex; justify-content:space-between;
+    font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--text-faint);
+    margin-top:12px;
+  }
+  .clip-foot .tags{ display:flex; gap:6px; }
+  .clip-foot .tag{
+    border:1px solid var(--line); padding:3px 8px; border-radius:2px; color:var(--text-dim);
+  }
+
+  @media (max-width:900px){
+    .hero-grid{ grid-template-columns:1fr; }
+  }
+
+  /* ---------- ABOUT ---------- */
+  #about .wrap{ display:grid; grid-template-columns:1.3fr 0.9fr; gap:70px; }
+  .about-copy p{ color:var(--text-dim); font-size:16.5px; max-width:60ch; margin-bottom:16px; }
+  .about-copy p strong{ color:var(--text); font-weight:600; }
+
+  .facts{ border:1px solid var(--line); border-radius:6px; overflow:hidden; }
+  .fact-row{
+    display:flex; justify-content:space-between; gap:16px;
+    padding:16px 20px; border-bottom:1px solid var(--line);
+    font-size:14px;
+  }
+  .fact-row:last-child{ border-bottom:none; }
+  .fact-row .k{ color:var(--text-faint); font-family:'JetBrains Mono', monospace; font-size:12px; text-transform:uppercase; letter-spacing:0.08em; }
+  .fact-row .v{ color:var(--text); text-align:right; }
+
+  .chips{ display:flex; flex-wrap:wrap; gap:8px; margin-top:22px; }
+  .chip{
+    font-family:'JetBrains Mono', monospace; font-size:12px;
+    border:1px solid var(--line-strong); color:var(--cyan);
+    padding:6px 12px; border-radius:20px;
+    background:rgba(63,231,255,0.04);
+  }
+
+  @media (max-width:900px){
+    #about .wrap{ grid-template-columns:1fr; }
+  }
+
+  /* ---------- EXPERIENCE ---------- */
+  .timeline{ position:relative; margin-top:50px; padding-left:34px; }
+  .timeline::before{
+    content:"";
+    position:absolute; left:5px; top:6px; bottom:6px; width:1px;
+    background:linear-gradient(180deg, var(--cyan) 0%, var(--line) 15%, var(--line) 100%);
+  }
+  .tl-item{ position:relative; padding-bottom:52px; }
+  .tl-item:last-child{ padding-bottom:0; }
+  .tl-dot{
+    position:absolute; left:-34px; top:4px;
+    width:11px; height:11px; border-radius:50%;
+    background:var(--bg); border:2px solid var(--text-faint);
+  }
+  .tl-item.current .tl-dot{
+    border-color:var(--cyan);
+    box-shadow:0 0 0 4px rgba(63,231,255,0.12), 0 0 10px rgba(63,231,255,0.6);
+    background:var(--cyan);
+  }
+  .tl-head{ display:flex; flex-wrap:wrap; align-items:baseline; gap:10px; margin-bottom:6px; }
+  .tl-role{ font-family:'Space Grotesk', sans-serif; font-size:20px; font-weight:600; }
+  .tl-current-badge{
+    font-family:'JetBrains Mono', monospace; font-size:10.5px; text-transform:uppercase;
+    letter-spacing:0.1em; color:#00131a; background:var(--cyan);
+    padding:3px 8px; border-radius:20px;
+  }
+  .tl-org{ color:var(--cyan-dim); font-size:14.5px; margin-bottom:4px; }
+  .tl-date{ font-family:'JetBrains Mono', monospace; font-size:12.5px; color:var(--text-faint); margin-bottom:12px; }
+  .tl-desc{ color:var(--text-dim); font-size:15px; max-width:64ch; }
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid{ display:grid; grid-template-columns:1fr 1fr; gap:50px; margin-top:50px; }
+  .skillbar{ margin-bottom:22px; }
+  .skillbar:last-child{ margin-bottom:0; }
+  .skillbar-head{ display:flex; justify-content:space-between; font-size:14px; margin-bottom:8px; }
+  .skillbar-head .num{ font-family:'JetBrains Mono', monospace; color:var(--cyan-dim); font-size:12.5px; }
+  .skillbar-track{ height:4px; background:var(--surface-2); border-radius:2px; overflow:hidden; }
+  .skillbar-fill{ height:100%; background:linear-gradient(90deg, var(--cyan-dim), var(--cyan)); box-shadow:0 0 8px rgba(63,231,255,0.5); border-radius:2px; }
+
+  .toolset-label{ font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--text-faint); text-transform:uppercase; letter-spacing:0.1em; margin:36px 0 14px; }
+  .toolchips{ display:flex; flex-wrap:wrap; gap:9px; }
+  .toolchip{
+    font-size:13.5px; padding:9px 14px; border:1px solid var(--line);
+    border-radius:var(--radius); color:var(--text-dim);
+    transition:border-color .2s ease, color .2s ease;
+  }
+  .toolchip:hover{ border-color:var(--cyan-dim); color:var(--text); }
+
+  @media (max-width:820px){ .skills-grid{ grid-template-columns:1fr; gap:10px; } }
+
+  /* ---------- EDUCATION ---------- */
+  .edu-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:50px; }
+  .edu-card{
+    border:1px solid var(--line); border-radius:6px; padding:26px 22px;
+    background:var(--surface);
+    display:flex; flex-direction:column; gap:12px;
+  }
+  .edu-status{
+    align-self:flex-start;
+    font-family:'JetBrains Mono', monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:0.1em;
+    padding:4px 9px; border-radius:20px;
+  }
+  .edu-status.done{ color:var(--cyan); border:1px solid var(--line-strong); }
+  .edu-status.now{ color:#00131a; background:var(--cyan); }
+  .edu-status.hs{ color:var(--text-faint); border:1px solid var(--line); }
+  .edu-card h3{ font-size:17px; }
+  .edu-card .prog{ color:var(--cyan-dim); font-size:13.5px; }
+  .edu-card .place{ color:var(--text-faint); font-size:13px; margin-top:auto; }
+
+  @media (max-width:820px){ .edu-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- PROJECTS ---------- */
+  .proj-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:50px; }
+  .proj-card{
+    position:relative;
+    border:1px solid var(--line);
+    border-radius:6px;
+    overflow:hidden;
+    background:linear-gradient(160deg, var(--surface), var(--bg-alt));
+    transition:border-color .25s ease, transform .25s ease, box-shadow .25s ease;
+  }
+  .proj-card:hover{
+    border-color:var(--cyan);
+    transform:translateY(-3px);
+    box-shadow:0 10px 30px -12px rgba(63,231,255,0.35);
+  }
+  .proj-thumb{
+    position:relative;
+    height:170px;
+    display:flex; align-items:center; justify-content:center;
+    background:
+      repeating-linear-gradient(135deg, rgba(63,231,255,0.045) 0 2px, transparent 2px 14px),
+      radial-gradient(circle at 50% 45%, rgba(63,231,255,0.12), transparent 65%);
+    border-bottom:1px solid var(--line);
+  }
+  .play-icon{
+    width:52px; height:52px; border-radius:50%;
+    border:1px solid var(--line-strong);
+    display:flex; align-items:center; justify-content:center;
+    background:rgba(6,10,16,0.6);
+    animation:play-pulse 2.6s ease-in-out infinite;
+  }
+  .play-icon::after{
+    content:"";
+    width:0; height:0;
+    border-top:9px solid transparent;
+    border-bottom:9px solid transparent;
+    border-left:15px solid var(--cyan);
+    margin-left:4px;
+  }
+  @keyframes play-pulse{
+    0%,100%{ box-shadow:0 0 0 0 rgba(63,231,255,0.35); }
+    50%{ box-shadow:0 0 0 10px rgba(63,231,255,0); }
+  }
+  .proj-num{
+    position:absolute; top:12px; left:14px;
+    font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--text-faint);
+  }
+  .proj-fb{
+    position:absolute; top:12px; right:14px;
+    display:flex; align-items:center; gap:5px;
+    font-family:'JetBrains Mono', monospace; font-size:10px; color:var(--text-faint);
+    border:1px solid var(--line); padding:4px 8px; border-radius:20px;
+    background:rgba(6,10,16,0.55);
+  }
+  .proj-fb svg{ width:11px; height:11px; }
+  .proj-body{ padding:18px 20px 22px; }
+  .proj-tag{
+    display:inline-block;
+    font-family:'JetBrains Mono', monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:0.08em;
+    color:var(--cyan-dim); border:1px solid var(--line-strong); padding:3px 8px; border-radius:2px;
+    margin-bottom:10px;
+  }
+  .proj-body h3{ font-size:16.5px; margin-bottom:6px; }
+  .proj-body p{ font-size:13.5px; color:var(--text-faint); margin-bottom:14px; line-height:1.5; }
+  .proj-link{
+    font-family:'JetBrains Mono', monospace; font-size:12.5px; color:var(--text-dim);
+    display:inline-flex; align-items:center; gap:6px;
+    transition:color .2s ease;
+  }
+  .proj-card:hover .proj-link{ color:var(--cyan); }
+
+  @media (max-width:920px){ .proj-grid{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:620px){ .proj-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- CONTACT ---------- */
+  #contact{ padding-bottom:70px; }
+  .contact-inner{
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:60px 50px;
+    background:radial-gradient(circle at 15% 20%, rgba(63,231,255,0.08), transparent 55%);
+    display:grid; grid-template-columns:1.2fr 1fr; gap:40px;
+  }
+  .contact-inner h2{ font-size:clamp(28px,4vw,40px); margin-bottom:16px; }
+  .contact-inner p{ color:var(--text-dim); max-width:48ch; margin-bottom:26px; }
+  .contact-list{ display:flex; flex-direction:column; gap:16px; }
+  .contact-item{ display:flex; align-items:center; gap:12px; font-size:15px; }
+  .contact-item .k{ font-family:'JetBrains Mono', monospace; font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:var(--text-faint); width:76px; flex-shrink:0; }
+  .contact-item a, .contact-item span.v{ color:var(--text); }
+  .contact-item a:hover{ color:var(--cyan); }
+
+  @media (max-width:820px){ .contact-inner{ grid-template-columns:1fr; padding:38px 26px; } }
+
+  footer{
+    padding:34px 0 50px;
+    text-align:center;
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:var(--text-faint);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo"><span class="dot"></span>DAVIT<span style="color:var(--text-faint); font-weight:400;">.CD</span></div>
+    <div class="navlinks" id="navlinks">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Work</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a class="nav-cta" href="mailto:dvit69251@gmail.com">Let's talk</a>
+    <button class="navtoggle" id="navtoggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+  </nav>
+</header>
+
+<section id="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="role-tag">Video Editor &amp; Designer · Phnom Penh, KH</span>
+      <h1 class="hero-title">Content that looks<br>sharp <span class="accent">and performs.</span></h1>
+      <p class="hero-sub">I'm Davit — I cut, design, and ship content for a real beauty brand, from concept to final export. Fast turnaround, clear communication, and enough technical background to fix workflow problems most editors can't.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#projects">View recent work</a>
+        <a class="btn btn-ghost" href="mailto:dvit69251@gmail.com">Hire me →</a>
+      </div>
+      <div class="hero-meta">
+        <div><strong>Lucky Beauty 7</strong>Marketing &amp; Creative Lead</div>
+        <div><strong>DaVinci · CapCut</strong>Photoshop · Illustrator</div>
+        <div><strong>EN / KM</strong>Cambodian, based PP</div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="clip-head">
+        <span>clip_export_final.mov</span>
+        <span class="rec"><span class="rdot"></span>ProRes · Rec.709</span>
+      </div>
+      <div class="waveform" aria-hidden="true">
+        <span style="animation-delay:0.0s; height:40%"></span>
+        <span style="animation-delay:0.1s; height:65%"></span>
+        <span style="animation-delay:0.2s; height:30%"></span>
+        <span style="animation-delay:0.3s; height:80%"></span>
+        <span style="animation-delay:0.15s; height:50%"></span>
+        <span style="animation-delay:0.25s; height:90%"></span>
+        <span style="animation-delay:0.05s; height:35%"></span>
+        <span style="animation-delay:0.35s; height:70%"></span>
+        <span style="animation-delay:0.2s; height:45%"></span>
+        <span style="animation-delay:0.4s; height:60%"></span>
+        <span style="animation-delay:0.1s; height:25%"></span>
+        <span style="animation-delay:0.3s; height:75%"></span>
+        <span style="animation-delay:0.0s; height:40%"></span>
+        <span style="animation-delay:0.2s; height:85%"></span>
+        <span style="animation-delay:0.15s; height:30%"></span>
+        <span style="animation-delay:0.35s; height:55%"></span>
+      </div>
+      <div class="scrub-track" aria-hidden="true">
+        <div class="scrub-ticks">
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="playhead"></div>
+      </div>
+      <div class="clip-foot">
+        <span>00:00:03:12</span>
+        <div class="tags"><span class="tag">4K</span><span class="tag">Vertical</span><span class="tag">Beauty</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="about-copy">
+      <span class="eyebrow">About</span>
+      <p>Need video and design work that actually gets results — not just looks nice? I'm <strong>Davit</strong>, a Phnom Penh-based video editor and designer with hands-on experience producing content for a real beauty brand, from concept to final export.</p>
+      <p>I work fast, communicate clearly, and I'm comfortable with <strong>DaVinci Resolve, CapCut, Photoshop, and Illustrator</strong> — plus enough technical background to troubleshoot workflow problems most editors can't.</p>
+      <p>If you want someone reliable who treats your project like their own, let's talk.</p>
+      <div class="chips">
+        <span class="chip">Honest</span>
+        <span class="chip">Friendly</span>
+        <span class="chip">Hardworking</span>
+        <span class="chip">Confident</span>
+        <span class="chip">Active</span>
+      </div>
+    </div>
+    <div class="facts">
+      <div class="fact-row"><span class="k">Based in</span><span class="v">Phnom Penh, Cambodia</span></div>
+      <div class="fact-row"><span class="k">Nationality</span><span class="v">Cambodian</span></div>
+      <div class="fact-row"><span class="k">Languages</span><span class="v">English, Khmer (native)</span></div>
+      <div class="fact-row"><span class="k">Currently</span><span class="v">Marketing &amp; Creative Lead, LB7</span></div>
+      <div class="fact-row"><span class="k">Studying</span><span class="v">Software Dev, IT STEP Academy</span></div>
+      <div class="fact-row"><span class="k">Availability</span><span class="v">Freelance &amp; full-time</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <span class="eyebrow">Experience</span>
+    <h2 style="font-size:clamp(26px,3.5vw,34px);">Where I've worked</h2>
+
+    <div class="timeline">
+      <div class="tl-item current">
+        <span class="tl-dot"></span>
+        <div class="tl-head">
+          <span class="tl-role">Marketing &amp; Creative Team Leader</span>
+          <span class="tl-current-badge">Current</span>
+        </div>
+        <div class="tl-org">Lucky Beauty 7 Center — Phnom Penh</div>
+        <div class="tl-date mono">Aug 2026 — Present</div>
+        <p class="tl-desc">Recently stepped into a creative and marketing leadership role, helping shape content strategy and coordinate the team's day-to-day workflow. Still early days in the position — building out the processes and taking on more scope as it grows.</p>
+      </div>
+
+      <div class="tl-item">
+        <span class="tl-dot"></span>
+        <div class="tl-head"><span class="tl-role">Graphic &amp; Video Editor</span></div>
+        <div class="tl-org">Lucky Beauty 7 Center — Phnom Penh</div>
+        <div class="tl-date mono">Feb 2025 — Aug 2026</div>
+        <p class="tl-desc">Produced video and graphic content end-to-end for a working beauty and aesthetic clinic — social edits, promotional material, and day-to-day design support that led directly to the move into a team leadership role.</p>
+      </div>
+
+      <div class="tl-item">
+        <span class="tl-dot"></span>
+        <div class="tl-head"><span class="tl-role">Freelance Designer</span></div>
+        <div class="tl-org">Self-employed</div>
+        <div class="tl-date mono">Oct 2024 — Ongoing</div>
+        <p class="tl-desc">Independent design and video work alongside full-time employment — client projects handled on the side, start to finish.</p>
+      </div>
+
+      <div class="tl-item">
+        <span class="tl-dot"></span>
+        <div class="tl-head"><span class="tl-role">Graphic Designer</span></div>
+        <div class="tl-org">Leo Printing</div>
+        <div class="tl-date mono">2024 — 2025</div>
+        <p class="tl-desc">Designed print and promotional materials in a fast-turnaround print shop environment.</p>
+      </div>
+
+      <div class="tl-item">
+        <span class="tl-dot"></span>
+        <div class="tl-head"><span class="tl-role">Wi-Fi Technician</span></div>
+        <div class="tl-org">Global Innovation Service</div>
+        <div class="tl-date mono">2022 — 2023</div>
+        <p class="tl-desc">Installed and troubleshot networking equipment and client connections — the technical grounding that still helps when a creative workflow breaks.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <span class="eyebrow">Skills</span>
+    <h2 style="font-size:clamp(26px,3.5vw,34px); margin-bottom:6px;">Tools I work in</h2>
+
+    <div class="skills-grid">
+      <div>
+        <div class="skillbar">
+          <div class="skillbar-head"><span>Photoshop</span><span class="num">80%</span></div>
+          <div class="skillbar-track"><div class="skillbar-fill" style="width:80%"></div></div>
+        </div>
+        <div class="skillbar">
+          <div class="skillbar-head"><span>Illustrator</span><span class="num">70%</span></div>
+          <div class="skillbar-track"><div class="skillbar-fill" style="width:70%"></div></div>
+        </div>
+        <div class="skillbar">
+          <div class="skillbar-head"><span>DaVinci Resolve</span><span class="num">50%</span></div>
+          <div class="skillbar-track"><div class="skillbar-fill" style="width:50%"></div></div>
+        </div>
+        <div class="skillbar">
+          <div class="skillbar-head"><span>Social Media Management</span><span class="num">70%</span></div>
+          <div class="skillbar-track"><div class="skillbar-fill" style="width:70%"></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="skillbar">
+          <div class="skillbar-head"><span>Microsoft Word</span><span class="num">80%</span></div>
+          <div class="skillbar-track"><div class="skillbar-fill" style="width:80%"></div></div>
+        </div>
+        <div class="skillbar">
+          <div class="skillbar-head"><span>Microsoft Excel</span><span class="num">60%</span></div>
+          <div class="skillbar-track"><div class="skillbar-fill" style="width:60%"></div></div>
+        </div>
+        <div class="skillbar">
+          <div class="skillbar-head"><span>Basic Networking / IT</span><span class="num">Cisco NetAcad</span></div>
+          <div class="skillbar-track"><div class="skillbar-fill" style="width:55%"></div></div>
+        </div>
+        <div class="skillbar">
+          <div class="skillbar-head"><span>Software Dev Coursework</span><span class="num">In progress</span></div>
+          <div class="skillbar-track"><div class="skillbar-fill" style="width:40%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toolset-label">Also in the kit</div>
+    <div class="toolchips">
+      <span class="toolchip">CapCut</span>
+      <span class="toolchip">Blackmagic Camera app (iPhone 15 Pro Max)</span>
+      <span class="toolchip">ProRes / Rec.709 workflow</span>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <span class="eyebrow">Education</span>
+    <h2 style="font-size:clamp(26px,3.5vw,34px);">Background</h2>
+
+    <div class="edu-grid">
+      <div class="edu-card">
+        <span class="edu-status now">In progress</span>
+        <h3>Software Development</h3>
+        <div class="prog">IT STEP Academy</div>
+        <div class="place">Phnom Penh · Currently studying</div>
+      </div>
+      <div class="edu-card">
+        <span class="edu-status done">Completed</span>
+        <h3>Associate Degree, IT</h3>
+        <div class="prog">SETEC Institute</div>
+        <div class="place">Phnom Penh</div>
+      </div>
+      <div class="edu-card">
+        <span class="edu-status hs">Completed</span>
+        <h3>High School Diploma</h3>
+        <div class="prog">Moung Russey High School</div>
+        <div class="place">Battambang</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <span class="eyebrow">Selected Work</span>
+    <h2 style="font-size:clamp(26px,3.5vw,34px); margin-bottom:6px;">Recent edits</h2>
+    <p style="color:var(--text-dim); max-width:56ch; margin-bottom:10px;">Video edits produced for social and client work. Cards link out to Facebook, where these were originally published.</p>
+
+    <div class="proj-grid">
+
+      <!-- TODO: replace with real thumbnail -->
+      <a class="proj-card" href="https://www.facebook.com/share/v/18rpc8pGCS/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">
+        <div class="proj-thumb">
+          <span class="proj-num mono">01</span>
+          <span class="proj-fb"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg>opens on Facebook</span>
+          <div class="play-icon"></div>
+        </div>
+        <div class="proj-body">
+          <span class="proj-tag">Video Edit</span>
+          <h3>Project 01</h3>
+          <p>Description coming soon — beauty/social content video edit.</p>
+          <span class="proj-link">Watch on Facebook →</span>
+        </div>
+      </a>
+
+      <!-- TODO: replace with real thumbnail -->
+      <a class="proj-card" href="https://www.facebook.com/share/v/1EkjeCUWkP/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">
+        <div class="proj-thumb">
+          <span class="proj-num mono">02</span>
+          <span class="proj-fb"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg>opens on Facebook</span>
+          <div class="play-icon"></div>
+        </div>
+        <div class="proj-body">
+          <span class="proj-tag">Video Edit</span>
+          <h3>Project 02</h3>
+          <p>Description coming soon — beauty/social content video edit.</p>
+          <span class="proj-link">Watch on Facebook →</span>
+        </div>
+      </a>
+
+      <!-- TODO: replace with real thumbnail -->
+      <a class="proj-card" href="https://www.facebook.com/share/v/199HszYb7f/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">
+        <div class="proj-thumb">
+          <span class="proj-num mono">03</span>
+          <span class="proj-fb"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg>opens on Facebook</span>
+          <div class="play-icon"></div>
+        </div>
+        <div class="proj-body">
+          <span class="proj-tag">Video Edit</span>
+          <h3>Project 03</h3>
+          <p>Description coming soon — beauty/social content video edit.</p>
+          <span class="proj-link">Watch on Facebook →</span>
+        </div>
+      </a>
+
+      <!-- TODO: replace with real thumbnail -->
+      <a class="proj-card" href="https://www.facebook.com/share/r/19NN71tYZt/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">
+        <div class="proj-thumb">
+          <span class="proj-num mono">04</span>
+          <span class="proj-fb"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg>opens on Facebook</span>
+          <div class="play-icon"></div>
+        </div>
+        <div class="proj-body">
+          <span class="proj-tag">Video Edit</span>
+          <h3>Project 04</h3>
+          <p>Description coming soon — beauty/social content video edit.</p>
+          <span class="proj-link">Watch on Facebook →</span>
+        </div>
+      </a>
+
+      <!-- TODO: replace with real thumbnail -->
+      <a class="proj-card" href="https://www.facebook.com/share/v/1EPdRQJ2ew/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">
+        <div class="proj-thumb">
+          <span class="proj-num mono">05</span>
+          <span class="proj-fb"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg>opens on Facebook</span>
+          <div class="play-icon"></div>
+        </div>
+        <div class="proj-body">
+          <span class="proj-tag">Video Edit</span>
+          <h3>Project 05</h3>
+          <p>Description coming soon — beauty/social content video edit.</p>
+          <span class="proj-link">Watch on Facebook →</span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-inner">
+      <div>
+        <span class="eyebrow">Contact</span>
+        <h2>Let's work together.</h2>
+        <p>Whether it's a one-off freelance edit or a full-time role — I reply fast and I'm easy to work with. Reach out on whichever channel is easiest.</p>
+        <a class="btn btn-primary" href="mailto:dvit69251@gmail.com">Email me</a>
+      </div>
+      <div class="contact-list">
+        <div class="contact-item"><span class="k">Email</span><a href="mailto:dvit69251@gmail.com">dvit69251@gmail.com</a></div>
+        <div class="contact-item"><span class="k">Phone / TG</span><a href="tel:+85597944916">+855 97 94 44 916</a></div>
+        <div class="contact-item"><span class="k">Instagram</span><a href="https://instagram.com/dai_ichi34" target="_blank" rel="noopener noreferrer">@dai_ichi34</a></div>
+        <div class="contact-item"><span class="k">Location</span><span class="v">Phnom Penh, Cambodia</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 Choeuy Davit — Built for freelance &amp; job applications alike.</div>
+</footer>
+
+<script>
+  const navtoggle = document.getElementById('navtoggle');
+  const navlinks = document.getElementById('navlinks');
+  navtoggle.addEventListener('click', () => {
+    const isOpen = navlinks.classList.toggle('open');
+    navtoggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+  navlinks.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      navlinks.classList.remove('open');
+      navtoggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+</script>
+
+</body>
+</html>
